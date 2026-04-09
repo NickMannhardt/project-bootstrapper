@@ -1,4 +1,5 @@
 export const colors = {
   sidebarBg: '#B45309',
-  stripeColor: 'rgba(180, 83, 9, 0.06)',
+  pageBg: '#FEF3C7',
+  stripeColor: 'rgba(180, 83, 9, 0.18)',
 } as const;
