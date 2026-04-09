@@ -49,6 +49,7 @@ export default function AppLayout() {
             padding: 24,
             background: token.colorBgContainer,
             borderRadius: token.borderRadiusLG,
+            border: `1px solid ${colors.sidebarBorder}`,
           }}
         >
           <Home />
