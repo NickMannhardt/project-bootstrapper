@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Layout, Menu, Button, ConfigProvider, theme } from 'antd';
+import { Layout, Menu, Button, theme } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined } from '@ant-design/icons';
 import Home from '../pages/Home';
-import { colors } from '../colors';
 
 const { Sider, Content } = Layout;
 
@@ -11,7 +10,7 @@ export default function AppLayout() {
   const { token } = theme.useToken();
 
   return (
-    <Layout style={{ height: '100vh', overflow: 'hidden', background: `${colors.pageBg} repeating-linear-gradient(45deg, transparent, transparent 5px, ${colors.stripeColor} 5px, ${colors.stripeColor} 7px)` }}>
+    <Layout style={{ height: '100vh', overflow: 'hidden', background: `${token.colorBgLayout} repeating-linear-gradient(45deg, transparent, transparent 5px, ${token.colorPrimaryBg} 5px, ${token.colorPrimaryBg} 7px)` }}>
       <Sider
         trigger={null}
         collapsible
@@ -19,11 +18,11 @@ export default function AppLayout() {
         style={{
           margin: '24px 0 24px 16px',
           borderRadius: token.borderRadiusLG,
-          border: `1px solid ${colors.sidebarBorder}`,
+          border: `1px solid ${token.colorPrimaryBorder}`,
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          background: colors.sidebarBg,
+          background: token.colorPrimary,
         }}
       >
         <div style={{ padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
@@ -34,15 +33,13 @@ export default function AppLayout() {
             style={{ color: token.colorTextLightSolid, fontSize: 16 }}
           />
         </div>
-        <ConfigProvider theme={{ components: { Menu: { darkItemSelectedBg: colors.sidebarSelectedBg } } }}>
-          <Menu
-            theme="dark"
-            mode="inline"
-            defaultSelectedKeys={['home']}
-            style={{ background: 'transparent' }}
-            items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
-          />
-        </ConfigProvider>
+        <Menu
+          theme="dark"
+          mode="inline"
+          defaultSelectedKeys={['home']}
+          style={{ background: 'transparent' }}
+          items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
+        />
       </Sider>
       <Layout style={{ overflow: 'auto', background: 'transparent' }}>
         <Content
@@ -51,7 +48,7 @@ export default function AppLayout() {
             padding: 24,
             background: token.colorBgContainer,
             borderRadius: token.borderRadiusLG,
-            border: `1px solid ${colors.sidebarBorder}`,
+            border: `1px solid ${token.colorPrimaryBorder}`,
           }}
         >
           <Home />
