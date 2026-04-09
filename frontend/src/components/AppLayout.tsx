@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Layout, Menu, Button, theme } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined } from '@ant-design/icons';
 import Home from '../pages/Home';
+import { colors } from '../colors';
 
 const { Sider, Content } = Layout;
 
@@ -10,7 +11,7 @@ export default function AppLayout() {
   const { token } = theme.useToken();
 
   return (
-    <Layout style={{ height: '100vh', overflow: 'hidden', background: 'repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,0,0,0.03) 5px, rgba(0,0,0,0.03) 7px)' }}>
+    <Layout style={{ height: '100vh', overflow: 'hidden', background: `repeating-linear-gradient(45deg, transparent, transparent 5px, ${colors.stripeColor} 5px, ${colors.stripeColor} 7px)` }}>
       <Sider
         trigger={null}
         collapsible
@@ -22,6 +23,7 @@ export default function AppLayout() {
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
+          background: colors.sidebarBg,
         }}
       >
         <div style={{ padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
@@ -36,6 +38,7 @@ export default function AppLayout() {
           theme="dark"
           mode="inline"
           defaultSelectedKeys={['home']}
+          style={{ background: 'transparent' }}
           items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
         />
       </Sider>
