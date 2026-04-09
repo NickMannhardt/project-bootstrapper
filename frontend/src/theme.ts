@@ -4,6 +4,7 @@ const theme: ThemeConfig = {
   token: {
     colorPrimary: '#B45309',
     colorBgLayout: '#FFFFFF',
+    colorText: '#2D2520',
   },
   components: {
     Menu: {
