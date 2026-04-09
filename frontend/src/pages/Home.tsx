@@ -1,4 +1,4 @@
-import { Badge, Typography } from 'antd';
+import { Badge, Card, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 
 const { Title, Paragraph } = Typography;
@@ -26,7 +26,9 @@ export default function Home() {
     <>
       <Title>Welcome</Title>
       <Paragraph>Your project is ready. Start building.</Paragraph>
-      <Badge status={status} text={text} />
+      <Card title="System Status" style={{ maxWidth: 320, marginTop: 8 }}>
+        <Badge status={status} text={text} />
+      </Card>
     </>
   );
 }
