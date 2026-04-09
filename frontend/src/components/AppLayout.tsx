@@ -3,15 +3,25 @@ import { Layout, Menu, Button, theme } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined } from '@ant-design/icons';
 import Home from '../pages/Home';
 
-const { Header, Sider, Content } = Layout;
+const { Sider, Content } = Layout;
 
 export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const { token } = theme.useToken();
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
-      <Sider trigger={null} collapsible collapsed={collapsed}>
+    <Layout style={{ height: '100vh', overflow: 'hidden' }}>
+      <Sider
+        trigger={null}
+        collapsible
+        collapsed={collapsed}
+        style={{
+          border: `1px solid ${token.colorBorder}`,
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
         <div
           style={{
             height: 32,
@@ -26,23 +36,16 @@ export default function AppLayout() {
           defaultSelectedKeys={['home']}
           items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
         />
-      </Sider>
-      <Layout>
-        <Header
-          style={{
-            padding: '0 16px',
-            background: token.colorBgContainer,
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
+        <div style={{ marginTop: 'auto', padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
           <Button
             type="text"
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
             onClick={() => setCollapsed(!collapsed)}
-            style={{ fontSize: 16, width: 64, height: 64 }}
+            style={{ color: token.colorTextLightSolid, fontSize: 16 }}
           />
-        </Header>
+        </div>
+      </Sider>
+      <Layout style={{ overflow: 'auto' }}>
         <Content
           style={{
             margin: '24px 16px',
