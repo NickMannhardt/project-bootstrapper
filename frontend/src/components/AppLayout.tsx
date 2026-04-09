@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Layout, Menu, Button, theme } from 'antd';
+import { Layout, Menu, Button, ConfigProvider, theme } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined } from '@ant-design/icons';
 import Home from '../pages/Home';
 import { colors } from '../colors';
@@ -34,13 +34,15 @@ export default function AppLayout() {
             style={{ color: token.colorTextLightSolid, fontSize: 16 }}
           />
         </div>
-        <Menu
-          theme="dark"
-          mode="inline"
-          defaultSelectedKeys={['home']}
-          style={{ background: 'transparent' }}
-          items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
-        />
+        <ConfigProvider theme={{ components: { Menu: { darkItemSelectedBg: colors.sidebarSelectedBg } } }}>
+          <Menu
+            theme="dark"
+            mode="inline"
+            defaultSelectedKeys={['home']}
+            style={{ background: 'transparent' }}
+            items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
+          />
+        </ConfigProvider>
       </Sider>
       <Layout style={{ overflow: 'auto', background: 'transparent' }}>
         <Content
