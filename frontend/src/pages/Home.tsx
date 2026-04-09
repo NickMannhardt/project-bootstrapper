@@ -9,7 +9,7 @@ export default function Home() {
   const [health, setHealth] = useState<HealthStatus>('loading');
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch('/api/')
       .then((res) => (res.ok ? setHealth('active') : setHealth('inactive')))
       .catch(() => setHealth('inactive'));
   }, []);
