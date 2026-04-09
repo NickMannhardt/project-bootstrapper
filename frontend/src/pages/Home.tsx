@@ -26,7 +26,7 @@ export default function Home() {
     <>
       <Title>Welcome</Title>
       <Paragraph>Your project is ready. Start building.</Paragraph>
-      <Card title="System Status" style={{ maxWidth: 320, marginTop: 8 }}>
+      <Card style={{ maxWidth: 320, marginTop: 8 }}>
         <Badge status={status} text={text} />
       </Card>
     </>
