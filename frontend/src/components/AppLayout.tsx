@@ -16,8 +16,10 @@ export default function AppLayout() {
         collapsible
         collapsed={collapsed}
         style={{
+          margin: '24px 0 24px 16px',
+          borderRadius: token.borderRadiusLG,
           border: `1px solid ${token.colorBorderSecondary}`,
-          boxSizing: 'border-box',
+          overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -52,7 +54,6 @@ export default function AppLayout() {
             padding: 24,
             background: token.colorBgContainer,
             borderRadius: token.borderRadiusLG,
-            border: `1px solid ${token.colorBorderSecondary}`,
           }}
         >
           <Home />
