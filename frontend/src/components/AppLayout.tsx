@@ -25,7 +25,7 @@ export default function AppLayout() {
           background: token.colorPrimary,
         }}
       >
-        <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between' }}>
           {!collapsed && (
             <Typography.Text strong ellipsis style={{ color: token.colorTextLightSolid, fontSize: 14 }}>
               Untitled Project
