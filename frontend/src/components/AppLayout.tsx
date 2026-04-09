@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Layout, Menu, Button, theme } from 'antd';
+import { Layout, Menu, Button, Typography, theme } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined } from '@ant-design/icons';
 import Home from '../pages/Home';
 
@@ -25,12 +25,17 @@ export default function AppLayout() {
           background: token.colorPrimary,
         }}
       >
-        <div style={{ padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
+        <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          {!collapsed && (
+            <Typography.Text strong ellipsis style={{ color: token.colorTextLightSolid, fontSize: 14 }}>
+              Untitled Project
+            </Typography.Text>
+          )}
           <Button
             type="text"
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
             onClick={() => setCollapsed(!collapsed)}
-            style={{ color: token.colorTextLightSolid, fontSize: 16 }}
+            style={{ color: token.colorTextLightSolid, fontSize: 16, flexShrink: 0 }}
           />
         </div>
         <Menu
