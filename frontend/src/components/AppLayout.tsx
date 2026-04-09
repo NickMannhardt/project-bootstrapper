@@ -19,7 +19,7 @@ export default function AppLayout() {
         style={{
           margin: '24px 0 24px 16px',
           borderRadius: token.borderRadiusLG,
-          border: `1px solid ${token.colorBorderSecondary}`,
+          border: `1px solid ${colors.sidebarBorder}`,
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
