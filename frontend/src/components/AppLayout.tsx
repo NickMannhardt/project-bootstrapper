@@ -24,21 +24,7 @@ export default function AppLayout() {
           flexDirection: 'column',
         }}
       >
-        <div
-          style={{
-            height: 32,
-            margin: 16,
-            background: 'rgba(255,255,255,0.15)',
-            borderRadius: 6,
-          }}
-        />
-        <Menu
-          theme="dark"
-          mode="inline"
-          defaultSelectedKeys={['home']}
-          items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
-        />
-        <div style={{ marginTop: 'auto', padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
+        <div style={{ padding: 16, display: 'flex', justifyContent: collapsed ? 'center' : 'flex-end' }}>
           <Button
             type="text"
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
@@ -46,6 +32,12 @@ export default function AppLayout() {
             style={{ color: token.colorTextLightSolid, fontSize: 16 }}
           />
         </div>
+        <Menu
+          theme="dark"
+          mode="inline"
+          defaultSelectedKeys={['home']}
+          items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
+        />
       </Sider>
       <Layout style={{ overflow: 'auto' }}>
         <Content
