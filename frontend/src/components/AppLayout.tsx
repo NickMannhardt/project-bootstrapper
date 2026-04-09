@@ -11,7 +11,7 @@ export default function AppLayout() {
   const { token } = theme.useToken();
 
   return (
-    <Layout style={{ height: '100vh', overflow: 'hidden', background: `repeating-linear-gradient(45deg, transparent, transparent 5px, ${colors.stripeColor} 5px, ${colors.stripeColor} 7px)` }}>
+    <Layout style={{ height: '100vh', overflow: 'hidden', background: `${colors.pageBg} repeating-linear-gradient(45deg, transparent, transparent 5px, ${colors.stripeColor} 5px, ${colors.stripeColor} 7px)` }}>
       <Sider
         trigger={null}
         collapsible
