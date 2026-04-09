@@ -16,8 +16,7 @@ export default function AppLayout() {
         collapsible
         collapsed={collapsed}
         style={{
-          border: `1px solid ${token.colorBorder}`,
-          boxSizing: 'border-box',
+          outline: `1px solid ${token.colorBorder}`,
           display: 'flex',
           flexDirection: 'column',
         }}
