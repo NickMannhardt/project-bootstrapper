@@ -39,7 +39,7 @@ export default function AppLayout() {
           items={[{ key: 'home', icon: <HomeOutlined />, label: 'Home' }]}
         />
       </Sider>
-      <Layout style={{ overflow: 'auto' }}>
+      <Layout style={{ overflow: 'auto', background: 'transparent' }}>
         <Content
           style={{
             margin: '24px 16px',
