@@ -10,7 +10,7 @@ export default function AppLayout() {
   const { token } = theme.useToken();
 
   return (
-    <Layout style={{ height: '100vh', overflow: 'hidden', background: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 12px)' }}>
+    <Layout style={{ height: '100vh', overflow: 'hidden', background: 'repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,0,0,0.03) 5px, rgba(0,0,0,0.03) 7px)' }}>
       <Sider
         trigger={null}
         collapsible
